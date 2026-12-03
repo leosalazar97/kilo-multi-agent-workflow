@@ -1,0 +1,66 @@
+{
+  "$schema": "https://app.kilo.ai/config.json",
+  "permission": {
+    "task": "deny",
+    "external_directory": "deny"
+  },
+  "agent": {
+    "plan": {
+      "disable": true
+    },
+    "orchestrator": {
+      "disable": true
+    },
+    "planner": {
+      "description": "Task planning, workflow coordination and final decision",
+      "mode": "primary",
+      "permission": {
+        "edit": {
+          "*": "deny",
+          "**/.agent/PLAN.md": "allow",
+          "**/.agent/STATE.md": "allow",
+          "**/docs/**": "ask"
+        },
+        "bash": "ask",
+        "task": "deny"
+      }
+    },
+    "code": {
+      "permission": {
+        "edit": {
+          "*": "allow",
+          "**/AGENTS.md": "deny",
+          "**/kilo.jsonc": "deny",
+          "**/.kilo/**": "deny",
+          "**/.agent/**": "deny",
+          "**/.agent/IMPLEMENTATION.md": "allow",
+          "**/.agent/STATE.md": "allow"
+        },
+        "bash": "ask",
+        "task": "deny"
+      }
+    },
+    "ask": {
+      "permission": {
+        "edit": {
+          "*": "deny",
+          "**/.agent/REVIEW.md": "allow",
+          "**/.agent/STATE.md": "allow"
+        },
+        "bash": "ask",
+        "task": "deny"
+      }
+    },
+    "debug": {
+      "permission": {
+        "edit": {
+          "*": "deny",
+          "**/.agent/VALIDATION.md": "allow",
+          "**/.agent/STATE.md": "allow"
+        },
+        "bash": "ask",
+        "task": "deny"
+      }
+    }
+  }
+}
